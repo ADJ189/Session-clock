@@ -31,11 +31,11 @@
     "previews": "node scripts/gen-theme-previews.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@sveltejs/vite-plugin-svelte": "^6.2.4",
     "@types/node": "^26.6.11",
-    "oxlint": "^1.95.0",
-    "svelte": "^5.59.2",
+    "oxlint": "^1.96.0",
+    "svelte": "^5.60.2",
     "typescript": "^7.0.2",
     "vite": "^6.4.6"
   },
