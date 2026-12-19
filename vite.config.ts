@@ -112,16 +112,12 @@ export default defineConfig({
   plugins: [svelte(), precacheManifestPlugin()],
   build: {
     outDir: "dist",
-    // Chrome 87+, Firefox 78+, Safari 14+, Edge 88+
-    target: ["es2020", "chrome87", "firefox78", "safari14", "edge88"],
-    // esbuild's minifier is 10-100x faster than terser for builds of this
-    // size, and its `drop` option covers the console/debugger stripping
-    // terser was previously used for — no functional difference, much
-    // quicker CI/CD builds on Cloudflare Pages.
-    minify: "esbuild",
+    // Vite 8 baseline (Chrome/Edge 111+, Firefox 114+, Safari 16.4+)
+    target: ["es2022", "chrome111", "firefox114", "safari16.4", "edge111"],
+    minify: "oxc",
     sourcemap: false,
     chunkSizeWarningLimit: 500,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         assetFileNames: "assets/[name]-[hash][extname]",
         chunkFileNames: "assets/[name]-[hash].js",
@@ -129,7 +125,7 @@ export default defineConfig({
       },
     },
   },
-  esbuild: {
+  oxc: {
     drop: ["console", "debugger"],
   },
   server: {
