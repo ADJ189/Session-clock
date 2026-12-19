@@ -234,6 +234,22 @@ export function startRenderLoop() {
 
 let lastDrawDurationMs = 0;
 
+let cachedParallaxPref =
+  typeof localStorage !== "undefined" ? localStorage.getItem("sc_parallax") !== "0" : true;
+let cachedReducedMotion = false;
+
+export function refreshRenderPrefsCache(): void {
+  try {
+    cachedParallaxPref = localStorage.getItem("sc_parallax") !== "0";
+  } catch {
+    cachedParallaxPref = true;
+  }
+  cachedReducedMotion =
+    document.body.classList.contains("reduced-motion") ||
+    (typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
 export function renderFrame(ts: number) {
   if (!isTabVisible()) {
     requestAnimationFrame(renderFrame);
@@ -241,15 +257,18 @@ export function renderFrame(ts: number) {
   }
 
   const tier = getTier();
+  const modalThrottled = document.body.classList.contains("modal-open");
   if (tier === "low") {
     rafSkip = (rafSkip + 1) % 3;
     if (rafSkip !== 0) {
+      // Account skipped low-tier RAFs so auto-quality can measure real headroom and recover.
+      if (!modalThrottled && !fpsPaused) {
+        tickFps(ts, 0);
+      }
       requestAnimationFrame(renderFrame);
       return;
     }
   }
-
-  const modalThrottled = document.body.classList.contains("modal-open");
   if (modalThrottled) {
     if (ts - modalFrameTs < MODAL_FRAME_MS) {
       requestAnimationFrame(renderFrame);
@@ -272,9 +291,7 @@ export function renderFrame(ts: number) {
     tickFps(ts, lastDrawDurationMs);
   }
 
-  const parallaxEnabled =
-    localStorage.getItem("sc_parallax") !== "0" &&
-    !document.body.classList.contains("reduced-motion");
+  const parallaxEnabled = cachedParallaxPref && !cachedReducedMotion;
   if (tier !== "low" && parallaxEnabled) {
     const { px, py } = stepParallax(0.06);
     setParallax(px, py);

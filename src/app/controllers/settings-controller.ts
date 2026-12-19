@@ -27,6 +27,7 @@ import {
   CAPS,
   requestMotionPermission,
 } from "../../platform";
+import { getSentryPreference, setSentryEnabled } from "../../telemetry/sentry";
 import {
   getFps,
   getTier,
@@ -522,6 +523,16 @@ export class SettingsController {
       },
       onautoAnalytics: () => {
         resetAnalyticsToAuto(cb.isPrivacyMode());
+        this.mountOrUpdate();
+      },
+      sentryOn: getSentryPreference(),
+      ontoggleSentry: (on: boolean) => {
+        setSentryEnabled(on);
+        cb.showToast(
+          on
+            ? "Anonymous crash reports enabled"
+            : "Anonymous crash reports disabled",
+        );
         this.mountOrUpdate();
       },
       ontoggleIncognito: (on: boolean) => {

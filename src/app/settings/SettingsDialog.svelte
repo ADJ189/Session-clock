@@ -104,10 +104,12 @@
     retryAnalyticsLabel = "Enable Analytics",
     autoAnalyticsLabel = "Reset to Auto",
     analyticsReassurance = "We value your privacy. Session Clock uses Cloudflare Web Analytics, which does not use cookies, does not collect personal data, and does not track you across sites.",
+    sentryOn = true,
     incognito = false,
     autoClear = false,
     ontogglePrivacy,
     ontoggleAnalytics,
+    ontoggleSentry,
     onretryAnalytics,
     onautoAnalytics,
     ontoggleIncognito,
@@ -206,10 +208,12 @@
     retryAnalyticsLabel?: string;
     autoAnalyticsLabel?: string;
     analyticsReassurance?: string;
+    sentryOn?: boolean;
     incognito?: boolean;
     autoClear?: boolean;
     ontogglePrivacy: (val: boolean) => void;
     ontoggleAnalytics: (val: boolean) => void;
+    ontoggleSentry?: (val: boolean) => void;
     onretryAnalytics: () => void;
     onautoAnalytics: () => void;
     ontoggleIncognito: (val: boolean) => void;
@@ -341,10 +345,12 @@
         {retryAnalyticsLabel}
         {autoAnalyticsLabel}
         {analyticsReassurance}
+        {sentryOn}
         {incognito}
         {autoClear}
         {ontogglePrivacy}
         {ontoggleAnalytics}
+        {ontoggleSentry}
         {onretryAnalytics}
         {onautoAnalytics}
         {ontoggleIncognito}

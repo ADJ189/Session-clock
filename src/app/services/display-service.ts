@@ -10,6 +10,7 @@ import { invalidateCache } from "../../renderer";
 import { CAPS, subscribeOrientation } from "../../platform";
 import { stopWeather, initWeather, getWeatherOverlay } from "../../weather";
 import { syncAnalytics, unloadAnalytics } from "../../analytics";
+import { initSentryEarly, shutdownSentry } from "../../telemetry/sentry";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -137,9 +138,11 @@ export function togglePrivacy() {
     }
     onSaveSessionState();
     unloadAnalytics();
-    showToast("🔒 Privacy Mode: fonts, weather & analytics disabled");
+    shutdownSentry();
+    showToast("🔒 Privacy Mode: fonts, weather, analytics & crash reports disabled");
   } else {
     syncAnalytics(false);
+    initSentryEarly();
     void initWeather(
       $("weatherIcon"),
       $("weatherText"),

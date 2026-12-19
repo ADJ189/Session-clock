@@ -609,7 +609,7 @@ export async function bootSessionClock(): Promise<void> {
 
   // 8. Other features & listeners
   initPerf();
-  Motion.preloadAnime();
+  // Splash uses native WAAPI (anime.js removed); no preload required.
 
   void APIs.initBattery()
     .then(() => {

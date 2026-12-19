@@ -13,10 +13,12 @@
     retryAnalyticsLabel = "Enable Analytics",
     autoAnalyticsLabel = "Reset to Auto",
     analyticsReassurance = "We value your privacy. Session Clock uses Cloudflare Web Analytics, which does not use cookies, does not collect personal data, and does not track you across sites.",
+    sentryOn = true,
     incognito = false,
     autoClear = false,
     ontogglePrivacy,
     ontoggleAnalytics,
+    ontoggleSentry,
     onretryAnalytics,
     onautoAnalytics,
     ontoggleIncognito,
@@ -34,10 +36,12 @@
     retryAnalyticsLabel?: string;
     autoAnalyticsLabel?: string;
     analyticsReassurance?: string;
+    sentryOn?: boolean;
     incognito?: boolean;
     autoClear?: boolean;
     ontogglePrivacy: (val: boolean) => void;
     ontoggleAnalytics: (val: boolean) => void;
+    ontoggleSentry?: (val: boolean) => void;
     onretryAnalytics: () => void;
     onautoAnalytics: () => void;
     ontoggleIncognito: (val: boolean) => void;
@@ -92,6 +96,17 @@
     </div>
   {/if}
   <div class="settings-privacy-note">{analyticsReassurance}</div>
+</SettingsSection>
+
+<SettingsSection title="Anonymous Crash & Replay Reports" id="sentrySettingsSec">
+  <SettingsRow
+    label="Anonymous Crash Reports"
+    description="Sends scrubbed errors & masked error-only replays with browser/device info — zero IP address, zero URL queries, zero task text"
+    btnId="toggleSentryS"
+    checked={sentryOn && !privacyMode}
+    badge={privacyMode ? "Off (Privacy Mode)" : undefined}
+    onchange={(val) => ontoggleSentry?.(val)}
+  />
 </SettingsSection>
 
 <SettingsSection title="Sessions">
