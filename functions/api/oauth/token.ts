@@ -59,6 +59,14 @@ function json(data: unknown, status = 200): Response {
   });
 }
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return end === value.length ? value : value.slice(0, end);
+}
+
 function allowedOriginsFor(env: Env, requestUrl: string): Set<string> {
   const origins = new Set(DEFAULT_ALLOWED_ORIGINS);
   try {
@@ -68,7 +76,7 @@ function allowedOriginsFor(env: Env, requestUrl: string): Set<string> {
   }
   if (env.ALLOWED_ORIGINS) {
     for (const part of env.ALLOWED_ORIGINS.split(",")) {
-      const trimmed = part.trim().replace(/\/+$/, "");
+      const trimmed = stripTrailingSlashes(part.trim());
       if (trimmed) origins.add(trimmed);
     }
   }
@@ -82,7 +90,7 @@ function isSameOriginAllowed(request: Request, origins: Set<string>): boolean {
   }
   const origin = request.headers.get("origin");
   if (origin) {
-    return origins.has(origin.replace(/\/+$/, ""));
+    return origins.has(stripTrailingSlashes(origin));
   }
   return true;
 }
