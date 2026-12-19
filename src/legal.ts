@@ -68,7 +68,7 @@ export const LEGAL_DOCS: Record<'privacy' | 'terms', LegalDoc> = {
       {
         heading: 'Cookies & tracking',
         paragraphs: [
-          'Session Clock does not use cookies, user accounts, or cross-site tracking SDKs, and does not sell or profile your data. The only network requests the app makes are: loading the app itself and its static assets, optional usage analytics via Cloudflare Web Analytics (measures coarse page views and Web Vitals without cookies or persistent storage; disabled entirely in Privacy Mode or when turned off in Settings), the optional weather/city-search lookup (skipped entirely in Privacy Mode), optional Google Fonts (skipped entirely in Privacy Mode), and the optional third-party integrations described above, only after you connect them.',
+          'Session Clock does not use cookies, user accounts, or cross-site tracking SDKs, and does not sell or profile your data. The only network requests the app makes are: loading the app itself and its static assets, optional usage analytics via Cloudflare Web Analytics (measures coarse page views and Web Vitals without cookies or persistent storage; disabled entirely in Privacy Mode or when turned off in Settings), anonymous crash and masked error-only replay reporting via Sentry (zero IP storage, URL queries/tokens/task text scrubbed, browser/OS/device info kept for bug triage; toggleable in Settings → Privacy and disabled in Privacy Mode), the optional weather/city-search lookup (skipped entirely in Privacy Mode), optional Google Fonts (skipped entirely in Privacy Mode), and the optional third-party integrations described above, only after you connect them.',
         ],
       },
       {

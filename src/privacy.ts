@@ -288,28 +288,47 @@ function _doClear() {
 // Initialise auto-clear listener on load
 if (_autoClear) window.addEventListener("beforeunload", _doClear);
 
-// ── Export all data ───────────────────────────────────────────────────
-export function exportAllData(): void {
-  const data: Record<string, unknown> = {};
+// Keys excluded from standard JSON exports so OAuth tokens and secrets never
+// leave the browser in a plain-text backup file.
+const NON_EXPORTABLE_CATEGORIES = new Set(["integrations"]);
+const NON_EXPORTABLE_PREFIXES = ["sc_int_"];
+const NON_EXPORTABLE_KEYS = new Set([
+  "sc_google_client_secret",
+  "sc_oauth_state",
+  "sc_oauth_verifier",
+]);
+
+export function buildExportPayload(): Record<string, Record<string, unknown>> {
+  const data: Record<string, Record<string, unknown>> = {};
   DATA_CATEGORIES.forEach((cat) => {
-    data[cat.id] = {};
+    if (NON_EXPORTABLE_CATEGORIES.has(cat.id)) return;
+    const bucket: Record<string, unknown> = {};
     categoryLocalStorageKeys(cat).forEach((key) => {
+      if (NON_EXPORTABLE_KEYS.has(key)) return;
+      if (NON_EXPORTABLE_PREFIXES.some((p) => key.startsWith(p))) return;
       const val = localStorage.getItem(key);
       if (val) {
         try {
-          (data[cat.id] as Record<string, unknown>)[key] = JSON.parse(val);
+          bucket[key] = JSON.parse(val);
         } catch {
-          (data[cat.id] as Record<string, unknown>)[key] = val;
+          bucket[key] = val;
         }
       }
     });
+    data[cat.id] = bucket;
   });
+  return data;
+}
+
+// ── Export all data (credentials excluded by default) ─────────────────
+export function exportAllData(): void {
+  const data = buildExportPayload();
   const blob = new Blob([JSON.stringify(data, null, 2)], {
     type: "application/json",
   });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `session-clock-data-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `aurihour-data-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
 }

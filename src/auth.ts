@@ -54,7 +54,8 @@ export const OAUTH_PROVIDERS: Record<string, OAuthProviderConfig> = {
   github: {
     authorizeUrl: "https://github.com/login/oauth/authorize",
     tokenUrl: "",
-    scope: "repo read:user",
+    // Least-privilege default; users wanting private repo stats can supply a fine-grained PAT.
+    scope: "read:user",
     clientIdKey: "sc_github_client_id",
     direct: false,
   },
