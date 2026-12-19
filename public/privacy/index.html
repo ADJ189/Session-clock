@@ -64,7 +64,7 @@
       <h2>Optional third-party connections</h2>
       <p>Some features are entirely opt-in and only activate if you explicitly connect them: Spotify (Now Playing + playback), YouTube/Google (Liked videos, playlists, Calendar), Notion, GitHub, Todoist, and Linear (side-task cards), and OpenStreetMap/Nominatim (city search for the weather pill). If you never connect these, no data is exchanged with them at all.</p>
       <p>When you do connect one, authentication uses the provider's standard OAuth flow (PKCE where supported). For providers that require a client secret (Notion, GitHub, Todoist, Linear), the token exchange is relayed through a small, stateless Cloudflare Pages Function that we run — it passes the exchange through and does not log, store, or retain your tokens or any response data. Access tokens themselves are then kept only in your browser's local storage, the same as everything else.</p>
-      <p>Enabling "Privacy Mode" in Settings disables weather lookups, time sync, Google Fonts loading, and Cloudflare analytics, so the app runs fully offline-capable with zero outbound requests beyond loading the app itself.</p>
+      <p>Enabling "Privacy Mode" in Settings disables weather lookups, Google Fonts loading, Cloudflare analytics, and anonymous Sentry crash reports, so the app runs fully offline-capable with zero outbound requests beyond loading the app itself.</p>
     </section>
     <section>
       <h2>Incognito sessions &amp; auto-clear</h2>
@@ -72,7 +72,7 @@
     </section>
     <section>
       <h2>Cookies &amp; tracking</h2>
-      <p>Session Clock does not use cookies, user accounts, or cross-site tracking SDKs, and does not sell or profile your data. The only network requests the app makes are: loading the app itself and its static assets, optional usage analytics via <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (measures coarse page views and Web Vitals without cookies or persistent storage; disabled entirely in Privacy Mode or when turned off in Settings), the optional weather/city-search lookup (skipped entirely in Privacy Mode), optional Google Fonts (skipped entirely in Privacy Mode), and the optional third-party integrations described above, only after you connect them.</p>
+      <p>Session Clock does not use cookies, user accounts, or cross-site tracking SDKs, and does not sell or profile your data. The only network requests the app makes are: loading the app itself and its static assets, optional usage analytics via <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (measures coarse page views and Web Vitals without cookies or persistent storage; disabled entirely in Privacy Mode or when turned off in Settings), anonymous crash and masked error-only replay reporting via Sentry (zero IP storage, URL queries/tokens/task text scrubbed, browser/OS/device info kept for bug triage; toggleable in Settings → Privacy and disabled in Privacy Mode), the optional weather/city-search lookup (skipped entirely in Privacy Mode), optional Google Fonts (skipped entirely in Privacy Mode), and the optional third-party integrations described above, only after you connect them.</p>
     </section>
     <section>
       <h2>Children's privacy</h2>
