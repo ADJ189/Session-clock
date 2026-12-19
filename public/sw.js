@@ -64,7 +64,12 @@ async function buildPrecacheList() {
       throw new Error("bad manifest");
     }
     return [...SHELL_FILES, ...manifest.files];
-  } catch {
+  } catch (err) {
+    // Fail stamped production installs when the manifest is broken so the old
+    // working cache stays in control instead of caching only the shell.
+    if (CORE.cacheNameFor(CACHE_VERSION) !== FALLBACK_CACHE) {
+      throw err;
+    }
     return SHELL_FILES.slice();
   }
 }
@@ -171,26 +176,29 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Same-origin navigation: network-first, cache only as an offline fallback.
+  // Same-origin navigation: network-first, cache canonical /index.html only
+  // so OAuth callback URLs or query strings never become Cache Storage keys.
   if (req.mode === "navigate" || req.destination === "document") {
+    const canPersist = !CORE.hasSensitiveQueryParams(req.url);
     e.respondWith(
       fetch(req)
         .then((r) => {
-          const clone = r.clone();
-          e.waitUntil(
-            caches
-              .open(name)
-              .then((c) => c.put(req, clone))
-              .catch(() => {
-                // Navigation still succeeds if the cache is unavailable.
-              }),
-          );
+          if (canPersist && CORE.isCacheableResponse(r)) {
+            const clone = r.clone();
+            e.waitUntil(
+              caches
+                .open(name)
+                .then((c) => c.put("/index.html", clone))
+                .catch(() => {
+                  // Navigation still succeeds if the cache is unavailable.
+                }),
+            );
+          }
           return r;
         })
         .catch(() =>
           caches
-            .match(req, MATCH)
-            .then((cached) => cached || caches.match("/index.html", MATCH))
+            .match("/index.html", MATCH)
             .then((cached) => cached || offlineResponse()),
         ),
     );
