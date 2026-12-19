@@ -104,9 +104,9 @@ function parseHexVec3(hex: string): [number, number, number] {
   const c = hex.replace("#", "");
   if (c.length !== 6) return [0.05, 0.03, 0.1];
   return [
-    parseInt(c.slice(0, 2), 16) / 255,
-    parseInt(c.slice(2, 4), 16) / 255,
-    parseInt(c.slice(4, 6), 16) / 255,
+    Number.parseInt(c.slice(0, 2), 16) / 255,
+    Number.parseInt(c.slice(2, 4), 16) / 255,
+    Number.parseInt(c.slice(4, 6), 16) / 255,
   ];
 }
 

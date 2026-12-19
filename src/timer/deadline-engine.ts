@@ -41,11 +41,25 @@ const DEFAULT_DURATIONS: TimerDurationsMs = {
   longBreak: 15 * 60_000,
 };
 
+let fallbackSessionSeq = 0;
+
 export function createSessionId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
+  if (typeof crypto !== "undefined") {
+    if (typeof crypto.randomUUID === "function") {
+      return crypto.randomUUID();
+    }
+    if (typeof crypto.getRandomValues === "function") {
+      const bytes = new Uint8Array(12);
+      crypto.getRandomValues(bytes);
+      let hex = "";
+      for (let i = 0; i < bytes.length; i++) {
+        hex += bytes[i]!.toString(16).padStart(2, "0");
+      }
+      return `sc-${hex}`;
+    }
   }
-  return `sc-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  fallbackSessionSeq += 1;
+  return `sc-${Date.now().toString(36)}-${fallbackSessionSeq.toString(36)}`;
 }
 
 export function durationForPhase(phase: TimerPhase, d: TimerDurationsMs): number {

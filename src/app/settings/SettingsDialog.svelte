@@ -81,6 +81,7 @@
     fps = 60,
     tier = "high",
     quality = "",
+    forceNoBlur = false,
     onchangeClockPos,
     ontoggleCenterMinimal,
     ontoggleHideSeconds,
@@ -92,6 +93,8 @@
     ontoggleParallax,
     ontoggleHaptics,
     onchangeQuality,
+    ontoggleForceNoBlur,
+    oncopydiagnostics,
 
     // Privacy props
     privacyMode = false,
@@ -186,6 +189,7 @@
     fps?: number;
     tier?: string;
     quality?: string;
+    forceNoBlur?: boolean;
     onchangeClockPos: (pos: "center" | "top") => void;
     ontoggleCenterMinimal: (val: boolean) => void;
     ontoggleHideSeconds: (val: boolean) => void;
@@ -197,6 +201,8 @@
     ontoggleParallax: (val: boolean) => void;
     ontoggleHaptics: (val: boolean) => void;
     onchangeQuality: (val: string) => void;
+    ontoggleForceNoBlur: (val: boolean) => void;
+    oncopydiagnostics: () => void;
 
     privacyMode?: boolean;
     analyticsTitle?: string;
@@ -321,6 +327,7 @@
         {fps}
         {tier}
         {quality}
+        {forceNoBlur}
         {onchangeClockPos}
         {ontoggleCenterMinimal}
         {ontoggleHideSeconds}
@@ -332,6 +339,8 @@
         {ontoggleParallax}
         {ontoggleHaptics}
         {onchangeQuality}
+        {ontoggleForceNoBlur}
+        {oncopydiagnostics}
       />
     {:else if activeTab === "privacy"}
       <PrivacyPanel
