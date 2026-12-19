@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
+  "include": ["src/**/*.ts", "src/**/*.svelte", "functions/env.d.ts"],
+  "exclude": ["node_modules", "dist", "tests-unit"]
+}
