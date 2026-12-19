@@ -7935,3 +7935,193 @@ body.reduced-motion .weather-hero-particles,
 body.reduced-motion .weather-hero-particles::before,
 body.reduced-motion .weather-hero-particles::after { animation: none !important; }
 body.reduced-motion .mixer-vu-fill { transition: none; }
+
+
+/* ── Aurihour Tokens (@property dynamic tinting harvested from orphan src/style.css) ── */
+@property --accent-h {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 250;
+}
+@property --accent-s {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 80%;
+}
+@property --accent-l {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 74%;
+}
+
+/* ── LiMusic-Inspired 2-Pane Settings Studio ─────────────────────────── */
+.limusic-studio {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  width: min(860px, 94vw);
+  max-height: min(680px, 86dvh);
+  background: var(--clr-panel, rgba(12, 10, 20, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.limusic-studio__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 12px;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+.limusic-studio__brand {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  padding-inline: 10px;
+}
+.limusic-studio__search {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font-size: 0.85rem;
+}
+.limusic-studio__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.limusic-studio__item {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+  text-align: start;
+  cursor: pointer;
+}
+.limusic-studio__item:hover,
+.limusic-studio__item.active {
+  opacity: 1;
+  background: color-mix(in srgb, var(--clr-accent, #7cf7c4) 18%, transparent);
+}
+.limusic-studio__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.limusic-studio__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.limusic-studio__title {
+  margin: 0;
+  font-size: 1rem;
+}
+.limusic-studio__body {
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+/* ── Metrolist-Inspired Mobile Browser Shell (< 768px) ───────────────── */
+.ml-mobile-chrome {
+  display: none;
+}
+@media (max-width: 767px) {
+  .limusic-studio {
+    grid-template-columns: 1fr;
+    width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .ml-mobile-chrome {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(8, 6, 16, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .ml-mini-sheet {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .ml-mini-sheet__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: start;
+  }
+  .ml-mini-sheet__timer {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .ml-mini-sheet__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.8;
+    font-size: 0.85rem;
+  }
+  .ml-mini-sheet__play {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: none;
+    background: var(--clr-accent, #7cf7c4);
+    color: #06030f;
+    font-weight: 700;
+  }
+  .ml-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+  .ml-bottom-nav__item {
+    min-height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    opacity: 0.68;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  .ml-bottom-nav__item.active {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Reduced motion and high-contrast focus visibility floor */
+:focus-visible {
+  outline: 2px solid var(--clr-accent, #7cf7c4);
+  outline-offset: 2px;
+}

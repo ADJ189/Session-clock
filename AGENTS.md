@@ -15,8 +15,8 @@ Deployment target is Cloudflare Pages, with optional Pages Functions under
 
 ## Commands
 
-Tooling runs on the installed Node.js/npm toolchain (Node 24+). `package.json`
-declares `engines.node: ">=24"`; keep the README, CI workflow and Cloudflare
+Tooling runs on the installed Node.js/npm toolchain (Node 26+). `package.json`
+declares `engines.node: ">=26"`; keep the README, CI workflow and Cloudflare
 Pages build settings on the same minimum. `.npmrc` deliberately leaves
 `engine-strict` off for Pages compatibility, so the declaration documents the
 minimum rather than blocking installs.

@@ -81,6 +81,7 @@
     fps = 60,
     tier = "high",
     quality = "",
+    forceNoBlur = false,
     onchangeClockPos,
     ontoggleCenterMinimal,
     ontoggleHideSeconds,
@@ -92,6 +93,8 @@
     ontoggleParallax,
     ontoggleHaptics,
     onchangeQuality,
+    ontoggleForceNoBlur,
+    oncopydiagnostics,
 
     // Privacy props
     privacyMode = false,
@@ -104,10 +107,12 @@
     retryAnalyticsLabel = "Enable Analytics",
     autoAnalyticsLabel = "Reset to Auto",
     analyticsReassurance = "We value your privacy. Session Clock uses Cloudflare Web Analytics, which does not use cookies, does not collect personal data, and does not track you across sites.",
+    sentryOn = true,
     incognito = false,
     autoClear = false,
     ontogglePrivacy,
     ontoggleAnalytics,
+    ontoggleSentry,
     onretryAnalytics,
     onautoAnalytics,
     ontoggleIncognito,
@@ -184,6 +189,7 @@
     fps?: number;
     tier?: string;
     quality?: string;
+    forceNoBlur?: boolean;
     onchangeClockPos: (pos: "center" | "top") => void;
     ontoggleCenterMinimal: (val: boolean) => void;
     ontoggleHideSeconds: (val: boolean) => void;
@@ -195,6 +201,8 @@
     ontoggleParallax: (val: boolean) => void;
     ontoggleHaptics: (val: boolean) => void;
     onchangeQuality: (val: string) => void;
+    ontoggleForceNoBlur: (val: boolean) => void;
+    oncopydiagnostics: () => void;
 
     privacyMode?: boolean;
     analyticsTitle?: string;
@@ -206,10 +214,12 @@
     retryAnalyticsLabel?: string;
     autoAnalyticsLabel?: string;
     analyticsReassurance?: string;
+    sentryOn?: boolean;
     incognito?: boolean;
     autoClear?: boolean;
     ontogglePrivacy: (val: boolean) => void;
     ontoggleAnalytics: (val: boolean) => void;
+    ontoggleSentry?: (val: boolean) => void;
     onretryAnalytics: () => void;
     onautoAnalytics: () => void;
     ontoggleIncognito: (val: boolean) => void;
@@ -317,6 +327,7 @@
         {fps}
         {tier}
         {quality}
+        {forceNoBlur}
         {onchangeClockPos}
         {ontoggleCenterMinimal}
         {ontoggleHideSeconds}
@@ -328,6 +339,8 @@
         {ontoggleParallax}
         {ontoggleHaptics}
         {onchangeQuality}
+        {ontoggleForceNoBlur}
+        {oncopydiagnostics}
       />
     {:else if activeTab === "privacy"}
       <PrivacyPanel
@@ -341,10 +354,12 @@
         {retryAnalyticsLabel}
         {autoAnalyticsLabel}
         {analyticsReassurance}
+        {sentryOn}
         {incognito}
         {autoClear}
         {ontogglePrivacy}
         {ontoggleAnalytics}
+        {ontoggleSentry}
         {onretryAnalytics}
         {onautoAnalytics}
         {ontoggleIncognito}

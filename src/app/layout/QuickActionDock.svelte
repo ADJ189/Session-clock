@@ -5,10 +5,10 @@
     ontogglezen,
     onopensettings,
   }: {
-    onopenthemes: () => void;
-    onopensound: () => void;
-    ontogglezen: () => void;
-    onopensettings: () => void;
+    onopenthemes?: () => void;
+    onopensound?: () => void;
+    ontogglezen?: () => void;
+    onopensettings?: () => void;
   } = $props();
 </script>
 

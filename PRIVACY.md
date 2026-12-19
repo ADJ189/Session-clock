@@ -39,6 +39,7 @@ Session Clock does not use cookies, user accounts, or cross-site tracking SDKs, 
 
 - Loading the app itself and its static assets
 - Optional usage analytics via [Cloudflare Web Analytics](https://www.cloudflare.com/privacypolicy/) (measures coarse page views and Web Vitals without cookies or persistent storage; disabled entirely in Privacy Mode or when turned off in Settings)
+- Anonymous crash & masked error-only replay reporting via Sentry (on by default to catch startup/runtime bugs; zero IP address storage, URL query strings/tokens/task text scrubbed, side-task and input regions masked, anonymous browser/OS/device diagnostics only; independently toggleable in Settings → Privacy and disabled entirely in Privacy Mode)
 - The optional weather/city-search lookup (skipped entirely in Privacy Mode)
 - Optional Google Fonts (skipped entirely in Privacy Mode)
 - The optional third-party integrations described above, only after you connect them

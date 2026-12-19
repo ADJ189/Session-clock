@@ -151,6 +151,7 @@ export function isTabVisible() {
 // ── Frame rate adaptation ─────────────────────────────────────────────
 // Called every frame. Returns true if this frame should do expensive work.
 let frameSkipCounter = 0;
+let audioSampleCounter = 0;
 export function shouldRenderFull(): boolean {
   if (!tabVisible) return false;
   frameSkipCounter++;
@@ -160,12 +161,13 @@ export function shouldRenderFull(): boolean {
   return true;
 }
 
-// Separate skip for audio analysis (slightly less aggressive)
+// Decoupled counter so audio analysis never stalls on themes skipping shouldRenderFull().
 export function shouldSampleAudio(): boolean {
   if (!tabVisible) return false;
+  audioSampleCounter++;
   const activeTier = getTier();
   if (activeTier === "high") return true;
-  return frameSkipCounter % 2 === 0;
+  return audioSampleCounter % 2 === 0;
 }
 
 // ── FPS and Frame-time tracking ────────────────────────────────────────

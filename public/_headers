@@ -1,17 +1,20 @@
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  X-XSS-Protection: 1; mode=block
+  X-XSS-Protection: 0
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(self), geolocation=(self), payment=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Cross-Origin-Resource-Policy: same-origin
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://sdk.scdn.co https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://i.scdn.co https://*.scdn.co https://avatars.githubusercontent.com; media-src 'self' blob: data: https://cdn.jsdelivr.net; connect-src 'self' https://api.open-meteo.com https://cloudflareinsights.com https://api.github.com https://lrclib.net https://nominatim.openstreetmap.org https://accounts.spotify.com https://api.spotify.com https://*.spotify.com wss://*.spotify.com https://www.googleapis.com https://api.todoist.com https://api.linear.app https://cdn.jsdelivr.net https://*.ingest.sentry.io https://*.ingest.us.sentry.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://open.spotify.com https://sdk.scdn.co; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
 
-# Only Vite's content-hashed output is safe to cache "forever". The old
-# /*.js and /*.css globs also matched /sw.js — and Cloudflare Pages *merges*
-# every matching rule's headers rather than letting the later one win, so
-# sw.js was being served with both "immutable, max-age=1y" and "no-store".
+# Only content-hashed or versioned assets are safe to cache immutably.
 /assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/wasm/*
+  Content-Type: application/wasm
   Cache-Control: public, max-age=31536000, immutable
 
 /sounds/*.opus
@@ -19,11 +22,20 @@
   Cache-Control: public, max-age=31536000, immutable
   Accept-Ranges: bytes
 
-# no-cache (revalidate every load) instead of no-store: same freshness, but
-# no-store disables the browser's back/forward cache (a Lighthouse
-# best-practices/perf finding).
+/opus/*.opus
+  Content-Type: audio/ogg
+  Cache-Control: public, max-age=31536000, immutable
+  Accept-Ranges: bytes
+
+# no-cache preserves BFCache while revalidating fresh HTML on each load.
 /index.html
   Cache-Control: no-cache
 
 /sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/sw-core.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/precache-manifest.json
   Cache-Control: no-cache, no-store, must-revalidate

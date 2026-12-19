@@ -189,7 +189,7 @@
           type="button"
           class="tl-current-fav"
           class:is-fav={snapshot.spotlightFav}
-          aria-pressed={String(snapshot.spotlightFav)}
+          aria-pressed={snapshot.spotlightFav}
           aria-label={snapshot.spotlightFav
             ? `Remove ${theme.name} from favourites`
             : `Add ${theme.name} to favourites`}
