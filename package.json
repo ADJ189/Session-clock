@@ -31,15 +31,15 @@
     "previews": "node scripts/gen-theme-previews.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@sveltejs/vite-plugin-svelte": "^6.2.4",
     "@types/node": "^26.6.12",
-    "oxlint": "^1.97.0",
-    "svelte": "^5.60.2",
-    "typescript": "^7.0.2",
+    "oxlint": "^1.98.0",
+    "svelte": "^5.61.1",
+    "typescript": "^7.1.2",
     "vite": "^6.4.6"
   },
   "dependencies": {
-    "animejs": "^5.0.1"
+    "animejs": "^5.1.0"
   }
 }
